@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StatusLabel from './StatusLabel.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel: Heading = 'h2' } = Astro.props;
+const { title, summary, status, repository } = project.data;
+---
+
+<article>
+  <div class="top">
+    <Heading>{title}</Heading>
+    <StatusLabel status={status} />
+  </div>
+  <p>{summary}</p>
+  <a href={repository} aria-label={`View source on GitHub: ${title}`}>View source on GitHub</a>
+</article>
+
+<style>
+  article {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  h2,
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    max-width: 34rem;
+    margin: 1rem 0 1.5rem;
+    color: var(--muted);
+  }
+</style>

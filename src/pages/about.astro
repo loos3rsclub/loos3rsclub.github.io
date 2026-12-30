@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="About" description={site.positioning}>
+  <div class="page-head">
+    <h1>About</h1>
+    <p class="lead">{site.positioning}</p>
+  </div>
+
+  <section class="split" aria-labelledby="how">
+    <h2 id="how">How we work</h2>
+    <dl class="rows">
+      <div>
+        <dt>Independent thinking</dt>
+        <dd>We choose our own problems and question the usual answers.</dd>
+      </div>
+      <div>
+        <dt>Experimental technology</dt>
+        <dd>We build early, test ideas in working form and keep what holds up.</dd>
+      </div>
+      <div>
+        <dt>Practical innovation</dt>
+        <dd>New ideas matter to us when they solve something real.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="split" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <p>Find us on <a href={site.github}>GitHub</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .split p {
+    margin: 0;
+  }
+</style>

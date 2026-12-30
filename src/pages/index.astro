@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base>
+  <section class="hero">
+    <h1>{site.tagline.map((line) => <span>{line} </span>)}</h1>
+    <p class="lead">{site.name} is an independent technology collective.</p>
+    <p class="actions">
+      <a class="button" href="/projects/">See projects</a>
+      <a href={site.github}>Follow on GitHub</a>
+    </p>
+  </section>
+
+  <section class="split" aria-labelledby="work">
+    <h2 id="work">What we work on</h2>
+    <dl class="rows">
+      <div>
+        <dt>Experimental software</dt>
+        <dd>Working software built to test an idea and learn from the result.</dd>
+      </div>
+      <div>
+        <dt>Engineering projects</dt>
+        <dd>Practical systems designed around a real problem.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="split" aria-labelledby="featured">
+    <h2 id="featured">Featured project</h2>
+    <div>
+      {projects.slice(0, 1).map((project) => <ProjectCard project={project} headingLevel="h3" />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--section);
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 7.7vw, 5.5rem);
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin: 2.5rem 0 0;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+  }
+
+  .button {
+    padding-inline: 1.5rem;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+</style>
