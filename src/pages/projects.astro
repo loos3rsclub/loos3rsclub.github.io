@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Public projects from Loos3rsClub, with their current status and source.">
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p class="lead">Our public projects, with their current status.</p>
+  </div>
+  <ul>
+    {
+      projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  ul {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0 0 var(--section);
+    list-style: none;
+  }
+</style>

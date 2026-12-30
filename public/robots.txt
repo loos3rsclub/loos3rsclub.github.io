@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loos3rsclub.github.io/sitemap-index.xml
