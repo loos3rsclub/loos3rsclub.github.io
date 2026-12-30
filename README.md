@@ -1,12 +1,12 @@
 # loos3rsclub.github.io
 
-An independent technology collective building experimental software, open-source systems and innovative engineering projects.
+An independent technology collective exploring, researching and building experimental software and innovative engineering projects.
 
 This repository holds the Loos3rsClub website, a static site built with [Astro](https://astro.build).
 
 ## Run it locally
 
-Requires Node.js 22.23.4 or newer.
+Requires Node.js 24, the version GitHub Actions uses to check and publish the site.
 
 ```sh
 npm ci
